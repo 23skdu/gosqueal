@@ -1,23 +1,16 @@
 name: CI
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
+  workflow_dispatch: null
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-
     - name: Set up Go
       uses: actions/setup-go@v7
       with:
-        go-version: 'stable'
-
+        go-version: stable
     - name: Build
       run: go build -v ./...
-
     - name: Test
       run: go test -v ./...

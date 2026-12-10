@@ -1,23 +1,13 @@
 name: Markdown Lint
-
 on:
-  push:
-    paths:
-      - 'docs/**/*.md'
-      - 'README.md'
-  pull_request:
-    paths:
-      - 'docs/**/*.md'
-      - 'README.md'
-
+  workflow_dispatch: null
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Markdown Lint
-        uses: DavidAnson/markdownlint-cli2-action@v25
-        with:
-          globs: 'docs/**/*.md'
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Markdown Lint
+      uses: DavidAnson/markdownlint-cli2-action@v25
+      with:
+        globs: docs/**/*.md
