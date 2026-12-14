@@ -1,5 +1,8 @@
 # Roadmap
 
+This project is released under the [Unlicense](https://unlicense.org).
+
+
 ## Deep Code Analysis: Gaps and Issues
 
 The current implementation is a single-file TCP server backed by an in-memory SQLite
